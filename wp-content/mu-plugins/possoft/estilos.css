@@ -1,4 +1,4 @@
-/* POS SOFT — estilos del sitio. Se carga desde possoft-estilos.php.
+/* POSSOFT — estilos del sitio. Se carga desde possoft-estilos.php.
    Clases propias con prefijo ps- (las pone contenido/textos/generar.py). */
 
 :root {
@@ -282,3 +282,10 @@ nav.ps-categorias li.actual a { background: var(--ps-azul); border-color: var(--
   nav.ps-categorias ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
   nav.ps-categorias a { white-space: nowrap; }
 }
+
+/* Páginas legales (contenido/textos/legal.py): texto en una columna angosta, fácil de leer. */
+.ps-legal { max-width: 760px; margin: 0 auto; padding: 56px 20px 88px; box-sizing: content-box; }
+.ps-legal h1 { font-size: clamp(32px, 5vw, 44px); margin-bottom: 8px; }
+.ps-legal h2 { font-size: 22px; margin: 40px 0 10px; }
+.ps-legal li { margin-bottom: 6px; }
+.ps-legal mark { background: #FFF3BF; color: inherit; padding: 0 4px; border-radius: 3px; }
