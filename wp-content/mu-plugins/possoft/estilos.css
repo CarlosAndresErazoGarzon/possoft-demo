@@ -1,0 +1,284 @@
+/* POS SOFT — estilos del sitio. Se carga desde possoft-estilos.php.
+   Clases propias con prefijo ps- (las pone contenido/textos/generar.py). */
+
+:root {
+	--ps-azul: #0868c8; --ps-azul-2: #2b8ae8; --ps-marino: #11436f; --ps-tinta: #0f2235; --ps-noche: #0b1b2b;
+	--ps-claro: #e3eef4; --ps-alterno: #f4f8fb; --ps-borde: #e3e9f0; --ps-gris: #4a5a6a;
+	--ps-sombra: 0 1px 2px rgba(15, 34, 53, .05), 0 8px 24px rgba(15, 34, 53, .07);
+	--ps-sombra-alta: 0 2px 4px rgba(15, 34, 53, .06), 0 18px 44px rgba(15, 34, 53, .13);
+	--ps-degradado: linear-gradient(135deg, #0b1b2b 0%, #11436f 50%, #0868c8 100%);
+}
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+a { text-underline-offset: 3px; }
+
+/* ---------- Encabezado ---------- */
+/* Barra blanca translúcida con desenfoque; menú sobrio con indicador de página actual. */
+#masthead .site-main-header-wrap .site-header-row-container-inner {
+	background: rgba(255, 255, 255, .88) !important; -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px);
+	border-bottom: 1px solid var(--ps-borde);
+}
+.main-navigation .primary-menu-container > ul > li.menu-item > a {
+	font-size: 15px; font-weight: 500; color: var(--ps-gris); padding-left: .9em; padding-right: .9em; position: relative;
+}
+.main-navigation .primary-menu-container > ul > li.menu-item > a:hover { color: var(--ps-tinta); }
+.main-navigation .primary-menu-container > ul > li.current-menu-item > a { color: var(--ps-tinta); font-weight: 600; }
+.main-navigation .primary-menu-container > ul > li.current-menu-item > a::after {
+	content: ""; position: absolute; left: .9em; right: .9em; bottom: -2px; height: 2px; border-radius: 2px; background: var(--ps-azul);
+}
+.header-button-wrap .header-button, .mobile-header-button-wrap .button {
+	border-radius: 10px; font-size: 15px; font-weight: 600; padding: .55em 1.1em; margin-left: .6em;
+	box-shadow: 0 2px 8px rgba(8, 104, 200, .22);
+}
+
+/* ---------- Botones ---------- */
+.wp-block-button__link, .site-main .woocommerce .button, .woocommerce .site-main .button, .possoft-cotizar .button {
+	border-radius: 10px !important; font-weight: 600; padding: .85em 1.5em;
+	transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.wp-block-button__link:hover, .possoft-cotizar .button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(8, 104, 200, .25); }
+.wp-block-button.is-style-outline > .wp-block-button__link { border-width: 1.5px; padding: calc(.85em - 1.5px) calc(1.5em - 1.5px) !important; }
+
+/* ---------- Secciones ---------- */
+.ps-seccion { padding-top: clamp(64px, 8vw, 112px) !important; padding-bottom: clamp(64px, 8vw, 112px) !important; }
+.ps-fondo-alterno { background: var(--ps-alterno); }
+.ps-encabezado { text-align: center; max-width: 720px; margin: 0 auto clamp(32px, 4vw, 56px) !important; }
+.ps-encabezado h2 { margin-top: .25em; }
+.ps-ceja {
+	color: var(--ps-azul) !important; font-weight: 700; font-size: .8rem !important; letter-spacing: .12em;
+	text-transform: uppercase; margin-bottom: 0 !important;
+}
+.ps-lead { font-size: 1.15rem; color: var(--ps-gris); }
+
+/* ---------- Portada (hero) ---------- */
+/* Clara, con la etiqueta en texto plano (sin píldora): ver la comparación con sitios POS reales del 7-dic. */
+.ps-hero {
+	background: var(--ps-alterno); border-bottom: 1px solid var(--ps-borde);
+	padding-top: clamp(48px, 6vw, 88px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; overflow: hidden;
+}
+.ps-hero h1 { color: var(--ps-tinta); font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.06; margin: .3em 0 .45em; }
+.ps-hero p { color: var(--ps-gris); font-size: 1.15rem; }
+.ps-hero p.ps-ceja { font-size: .8rem !important; }
+.ps-hero p strong { color: var(--ps-tinta); }
+ul.ps-sellos { list-style: none; padding-left: 0 !important; margin-top: 2rem !important; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.ps-sellos li { color: var(--ps-gris); font-size: .95rem; padding-left: 26px; position: relative; }
+.ps-sellos li::before {
+	content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%;
+	background: var(--ps-azul) var(--ico-check-blanco) center / 11px no-repeat;
+}
+
+/* Capturas de pantalla */
+.ps-mockup { position: relative; }
+.ps-pantalla { margin: 0 !important; }
+.ps-pantalla img {
+	border-radius: 12px; border: 1px solid var(--ps-borde);
+	box-shadow: 0 24px 48px rgba(11, 27, 43, .12);
+}
+.ps-flotante { position: absolute !important; left: -9%; bottom: -14%; width: 64%; margin: 0 !important; z-index: 2; }
+.ps-flotante img { border-radius: 10px; border: 4px solid #fff; box-shadow: 0 16px 36px rgba(11, 27, 43, .18); }
+.ps-captura img { border-radius: 16px; border: 1px solid var(--ps-borde); box-shadow: var(--ps-sombra-alta); }
+@media (max-width: 781px) {
+	.ps-mockup { margin-top: 2rem; }
+	.ps-flotante { position: relative !important; left: auto; bottom: auto; width: 86%; margin: -14% auto 0 !important; }
+}
+
+/* ---------- Tarjetas ---------- */
+.possoft-tarjeta {
+	position: relative; background: #fff; border: 1px solid var(--ps-borde); border-radius: 16px !important;
+	padding: 28px !important; transition: border-color .2s ease;
+}
+.possoft-tarjeta:has(a):hover { border-color: var(--ps-azul); }
+.possoft-tarjeta h3 { font-size: 1.25rem; margin: 0 0 .4em; }
+.possoft-tarjeta p { color: var(--ps-gris); margin-top: 0; }
+/* Mismo alto en cada fila y botón/enlace al fondo. Kadence envuelve el contenido en __inner-container. */
+.wp-block-column > .wp-block-group.possoft-tarjeta { height: 100%; display: flex !important; flex-direction: column; }
+.possoft-tarjeta > .wp-block-group__inner-container { flex: 1; display: flex; flex-direction: column; }
+.possoft-tarjeta > .wp-block-group__inner-container > * { width: 100%; }
+.possoft-tarjeta > .wp-block-group__inner-container > :last-child:is(.wp-block-buttons, .ps-enlace) { margin-top: auto !important; padding-top: 12px; }
+.ps-enlace { margin-bottom: 0 !important; }
+.ps-enlace a { font-weight: 600; text-decoration: none; }
+.ps-enlace a:hover { text-decoration: underline; }
+
+/* Íconos (máscaras definidas en iconos.css) */
+.ps-ico::before {
+	content: ""; display: block; flex: none; width: 48px; height: 48px; border-radius: 12px; margin-bottom: 18px;
+	background: var(--ps-claro);
+}
+.ps-ico::after {
+	content: ""; position: absolute; top: 40px; left: 40px; width: 24px; height: 24px; background: var(--ps-azul);
+	-webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+
+/* ---------- Listas con chulo ---------- */
+ul.ps-checks { list-style: none; padding-left: 0 !important; }
+ul.ps-checks li { position: relative; padding-left: 34px; margin: .7em 0; }
+ul.ps-checks li::before {
+	content: ""; position: absolute; left: 0; top: .2em; width: 22px; height: 22px; border-radius: 50%;
+	background: var(--ps-azul) var(--ico-check-blanco) center / 13px no-repeat;
+}
+
+/* ---------- Paneles (facturación / suministros) ---------- */
+.ps-panel { position: relative; border-radius: 20px !important; padding: clamp(28px, 4vw, 48px) !important; overflow: hidden; }
+.ps-panel.ps-ico::after { top: calc(clamp(28px, 4vw, 48px) + 12px); left: calc(clamp(28px, 4vw, 48px) + 12px); }
+.ps-panel-oscuro { background: var(--ps-degradado); color: rgba(255, 255, 255, .82); }
+.ps-panel-oscuro h3 { color: #fff; }
+.ps-panel-oscuro.ps-ico::before { background: rgba(255, 255, 255, .12); }
+.ps-panel-oscuro.ps-ico::after { background: #fff; }
+.ps-panel-claro { background: var(--ps-claro); }
+.ps-panel-borde { background: #fff; border: 1px solid var(--ps-borde); }
+.ps-panel-borde.ps-ico::before { background: var(--ps-claro); }
+.ps-panel-claro.ps-ico::before { background: #fff; }
+.ps-panel h3 { font-size: 1.6rem; margin-top: 0; }
+.ps-insignia { color: var(--ps-marino) !important; font-weight: 600; }
+.wp-block-column > .ps-panel { height: 100%; display: flex !important; flex-direction: column; }
+.ps-panel > .wp-block-group__inner-container { flex: 1; display: flex; flex-direction: column; }
+.ps-panel > .wp-block-group__inner-container > .wp-block-buttons:last-child { margin-top: auto !important; padding-top: 12px; }
+
+/* Listas con chulo dentro de paneles oscuros */
+.ps-panel-oscuro ul.ps-checks li { color: rgba(255, 255, 255, .88); }
+.ps-panel-oscuro ul.ps-checks li::before { background-color: rgba(255, 255, 255, .18); }
+/* Nota destacada */
+.ps-nota {
+	margin-top: 32px !important; padding: 20px 24px !important; border-radius: 14px; background: var(--ps-alterno);
+	border: 1px solid var(--ps-borde); border-left: 4px solid var(--ps-azul);
+}
+.ps-nota p { margin: 0; color: var(--ps-gris); }
+
+/* ---------- Llamado final ---------- */
+.ps-sin-arriba { padding-top: 0 !important; }
+.ps-cta {
+	position: relative; overflow: hidden; text-align: center; border-radius: 24px !important;
+	padding: clamp(48px, 6vw, 80px) 24px !important;
+	background: var(--ps-claro);
+}
+.ps-cta p { color: var(--ps-gris); font-size: 1.15rem; }
+
+/* ---------- Páginas de versión ---------- */
+/* Tipos de negocio como etiquetas */
+ul.ps-chips {
+	list-style: none; padding-left: 0 !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+	max-width: 900px; margin: 0 auto clamp(48px, 6vw, 88px) !important;
+}
+ul.ps-chips { gap: 6px 0; }
+ul.ps-chips li { margin: 0; color: var(--ps-marino); font-weight: 600; font-size: 1rem; }
+ul.ps-chips li + li::before { content: "·"; margin: 0 .75em; color: var(--ps-gris); font-weight: 400; }
+/* Filas de función (texto + captura); las invertidas ponen la captura a la izquierda en escritorio */
+.ps-seccion .wp-block-columns + .wp-block-columns { margin-top: clamp(56px, 7vw, 104px); }
+.ps-seccion .wp-block-columns { gap: clamp(32px, 5vw, 72px); }
+@media (min-width: 782px) { .wp-block-columns.ps-fila-invertida { flex-direction: row-reverse; } }
+.ps-seccion h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: .3em 0 .5em; }
+.ps-captura { margin: 0 !important; }
+/* Videos */
+.ps-videos .wp-block-embed { margin-bottom: 24px; }
+.ps-video-unico { max-width: 880px; margin-left: auto !important; margin-right: auto !important; }
+.ps-videos .wp-block-buttons { justify-content: center; margin-top: 8px; }
+
+/* ---------- Páginas internas: banda de título ---------- */
+.entry-hero .entry-hero-container-inner {
+	background: var(--ps-alterno) !important; border-bottom: 1px solid var(--ps-borde);
+}
+.entry-hero .entry-header { min-height: clamp(180px, 22vw, 260px) !important; }
+.entry-hero h1.entry-title, .entry-hero .page-title { color: var(--ps-tinta) !important; font-size: clamp(2rem, 4vw, 3rem); }
+.entry-hero .kadence-breadcrumbs, .entry-hero .kadence-breadcrumbs a, .entry-hero .archive-description { color: var(--ps-gris) !important; }
+.content-area .entry-content > h2 { margin-top: 2em; }
+.wp-block-embed-youtube .wp-block-embed__wrapper { border-radius: 16px; overflow: hidden; box-shadow: var(--ps-sombra-alta); }
+
+/* ---------- Tienda ---------- */
+.woocommerce ul.products li.product .entry.loop-entry, .woocommerce ul.products li.product.entry {
+	border: 1px solid var(--ps-borde); border-radius: 16px; overflow: hidden; box-shadow: var(--ps-sombra);
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.woocommerce ul.products li.product:hover .entry.loop-entry { transform: translateY(-4px); box-shadow: var(--ps-sombra-alta); }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 1.05rem; font-weight: 700; }
+.single-product div.product .product_title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.single-product div.product .woocommerce-product-gallery img { border-radius: 16px; }
+
+/* ---------- Pie de página ---------- */
+.site-footer .site-middle-footer-wrap { padding-top: 24px; }
+.site-footer, .site-footer p { color: rgba(255, 255, 255, .68); }
+.site-footer h4 { color: #fff; font-size: 1rem; letter-spacing: 0; margin-bottom: .8em; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin: .45em 0; }
+.site-footer a { color: rgba(255, 255, 255, .82); text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .site-bottom-footer-wrap .site-footer-row-container-inner { border-top: 1px solid rgba(255, 255, 255, .1); }
+.site-footer .footer-html { color: rgba(255, 255, 255, .55); font-size: .9rem; }
+
+/* ---------- Submenú (Qpos → versiones) ---------- */
+.header-navigation .header-menu-container ul ul.sub-menu {
+  background: #fff; border: 1px solid var(--ps-borde); border-radius: 14px;
+  box-shadow: var(--ps-sombra-alta); padding: 8px; min-width: 290px;
+}
+.header-navigation .header-menu-container ul ul li.menu-item { border: 0; }
+.header-navigation .header-menu-container ul ul li.menu-item > a {
+  color: var(--ps-tinta); font-size: 15px; font-weight: 500; border-radius: 10px;
+  padding: 10px 12px; display: flex; align-items: center; gap: 12px; width: 100%; white-space: nowrap;
+}
+.header-navigation .header-menu-container ul ul li.menu-item > a:hover { background: var(--ps-alterno); color: var(--ps-azul); }
+.header-navigation ul ul li[class*="ps-ico-"] > a { position: relative; }
+.header-navigation ul ul li[class*="ps-ico-"] > a::before {
+  content: ""; flex: 0 0 34px; height: 34px; border-radius: 9px; background: var(--ps-claro);
+}
+.header-navigation ul ul li[class*="ps-ico-"] > a::after {
+  content: ""; position: absolute; left: 20px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+  background: var(--ps-azul); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+.header-navigation .header-menu-container ul ul li.ps-menu-todas { border-top: 1px solid var(--ps-borde); margin-top: 6px; padding-top: 6px; }
+.header-navigation .header-menu-container ul ul li.ps-menu-todas > a { color: var(--ps-azul); font-weight: 600; font-size: 14px; }
+.header-navigation .header-menu-container ul ul li.ps-menu-todas > a::after { content: "→"; }
+.header-navigation .header-menu-container ul ul li.menu-item.current-menu-item > a,
+.header-navigation .header-menu-container ul ul li.menu-item.current-menu-ancestor > a { background: transparent; color: var(--ps-azul); }
+.header-navigation .header-menu-container ul ul li.menu-item.current-menu-item > a:hover { background: var(--ps-alterno); }
+/* Puente invisible: el puntero puede bajar del enlace al submenú sin perder el hover. */
+.header-navigation .header-menu-container ul ul.sub-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+
+/* ---------- Contacto ---------- */
+/* Cabecera clara: etiqueta en texto plano (sin píldora) y fondo suave, no degradado oscuro. */
+.ps-cabecera-clara { background: var(--ps-alterno); border-bottom: 1px solid var(--ps-borde); }
+.ps-cabecera-clara .ps-cabecera > * { max-width: 760px; margin-left: 0 !important; }
+.ps-cabecera-clara h1 { margin: .2em 0 .35em; }
+.ps-cabecera-clara + .ps-seccion.ps-sin-arriba { padding-top: clamp(40px, 6vw, 72px); }
+p.ps-canal { position: relative; padding: 2px 0 22px 60px; margin: 0 0 22px; border-bottom: 1px solid var(--ps-borde); line-height: 1.55; }
+p.ps-canal:last-child { border-bottom: 0; margin-bottom: 0; }
+p.ps-canal strong { color: var(--ps-tinta); font-weight: 600; }
+p.ps-canal a { font-weight: 500; }
+p.ps-canal::before { content: ""; position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 10px; background: var(--ps-claro); }
+p.ps-canal::after { content: ""; position: absolute; left: 11px; top: 11px; width: 20px; height: 20px; background: var(--ps-azul);
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.wp-block-buttons.ps-botones-lista { flex-direction: column; align-items: stretch; gap: 10px; }
+.wp-block-buttons.ps-botones-lista .wp-block-button { width: 100%; }
+.wp-block-buttons.ps-botones-lista .wp-block-button__link { width: 100%; text-align: left; }
+.wp-block-buttons.ps-botones-lista .wp-block-button + .wp-block-button .wp-block-button__link { background: #fff; color: var(--ps-azul); box-shadow: inset 0 0 0 1px var(--ps-borde); }
+.ps-panel > .wp-block-group__inner-container > .wp-block-buttons.ps-botones-lista:last-child { margin-top: 24px !important; padding-top: 0; }
+.ps-seccion.ps-cabecera-clara { padding-top: clamp(40px, 6vw, 72px) !important; padding-bottom: clamp(36px, 5vw, 60px) !important; }
+.wp-block-column > .ps-panel:has(.ps-botones-lista) { height: auto !important; position: sticky; top: 110px; }
+
+/* Paso / característica sin caja: ícono arriba y texto (sin borde ni sombra) */
+.ps-item.ps-ico { position: relative; }
+.ps-item.ps-ico::after { top: 12px; left: 12px; }
+.ps-item h3 { font-size: 1.25rem !important; margin: .2em 0 .4em !important; }
+.ps-item p:not(.ps-ceja) { color: var(--ps-gris); margin-top: 0; }
+
+/* ---------- Tienda: cabecera compacta (como Contacto) y filtro por categoría ---------- */
+.woocommerce-shop .entry-hero .entry-header, .tax-product_cat .entry-hero .entry-header { min-height: 0 !important; padding: clamp(40px, 5vw, 64px) 0 clamp(28px, 4vw, 44px); }
+.woocommerce-shop .entry-hero .entry-header::before, .tax-product_cat .entry-hero .entry-header::before {
+  content: "Tienda"; display: block; color: var(--ps-azul); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6em;
+}
+.woocommerce-shop .entry-hero h1.page-title, .tax-product_cat .entry-hero h1.page-title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: .3em; }
+.entry-hero .archive-description { max-width: 760px; font-size: 1.1rem; }
+.entry-hero .archive-description p { margin-bottom: 0; }
+nav.ps-categorias ul { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.ps-categorias a {
+  display: inline-block; padding: .45em .95em; border: 1px solid var(--ps-borde); border-radius: 8px; background: #fff;
+  color: var(--ps-tinta); font-size: .95rem; font-weight: 500; text-decoration: none; transition: border-color .15s, color .15s;
+}
+nav.ps-categorias a:hover { border-color: var(--ps-azul); color: var(--ps-azul); }
+nav.ps-categorias li.actual a { background: var(--ps-azul); border-color: var(--ps-azul); color: #fff; }
+.woocommerce-shop .site-main, .tax-product_cat .site-main { padding-top: 8px; }
+/* Celular: dos productos por fila, textos más compactos */
+@media (max-width: 767px) {
+  .woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: .95rem; }
+  .woocommerce ul.products li.product .product-details { padding: 12px !important; }
+  nav.ps-categorias ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  nav.ps-categorias a { white-space: nowrap; }
+}
